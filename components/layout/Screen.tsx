@@ -15,10 +15,10 @@ export default function Screen({
         {code}
       </p>
       <h1 className="text-h1 text-on-ground">{title}</h1>
-      <p className="text-body text-on-ground-soft">{blurb}</p>
+      <p className="text-body-lg text-on-ground-soft">{blurb}</p>
       <div className="rounded-card bg-ground/80 p-6 backdrop-blur-xl">
-        <h2 className="text-title-sm text-on-ground">Next to build</h2>
-        <p className="mt-2 text-body text-on-ground-soft">{next}</p>
+        <h2 className="text-title text-on-ground">Next to build</h2>
+        <p className="mt-2 text-body-lg text-on-ground-soft">{next}</p>
       </div>
     </section>
   );

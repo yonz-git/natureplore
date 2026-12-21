@@ -34,7 +34,7 @@
   margin: 0;
   min-width: 4rem;
   text-align: center;
-  font-size: var(--text-body);
+  font-size: var(--text-body-lg);
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
   color: var(--color-on-ground-soft);
