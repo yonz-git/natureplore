@@ -12,6 +12,7 @@ import { leaveFor } from "@/lib/back";
 import { docById, docLine } from "@/lib/docs";
 import { useSaved } from "@/lib/saved";
 import { organismPhoto } from "@/lib/photos";
+import { routeById } from "@/lib/routes";
 
 function Actions({ o }: { o: Organism }) {
   const { isSaved, toggle } = useSaved();
@@ -40,6 +41,27 @@ function Actions({ o }: { o: Organism }) {
         <ShareIcon size={20} />
       </button>
     </div>
+  );
+}
+
+function RecordedSpot({ at }: { at: NonNullable<Organism["where"]>[number] }) {
+  const route = routeById(at.route ?? "linum");
+  return (
+    <Link href={`/map/route/${route?.id ?? "linum"}?spot=${at.n}`} className="org-box org-spot">
+      <span className="org-spot-photo">
+        {route?.image && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={route.image} alt="" />
+        )}
+        <SpotMark n={at.n} />
+      </span>
+      <span className="org-spot-text">
+        <span>Recorded at spot {at.n}</span>
+        <b>{at.name}</b>
+        {route && <span>{route.name}</span>}
+      </span>
+      <ChevronIcon size={18} />
+    </Link>
   );
 }
 
@@ -83,7 +105,11 @@ export default function OrganismPage({ o, back, walk = false, route }: { o: Orga
           <p className="org-kind">
             {o.kind}, <i>{o.latin}</i>
           </p>
-          {o.scope && <p className="org-scope">{o.scope}</p>}
+          {o.where?.[0] && !o.generalised ? (
+            <RecordedSpot at={o.where[0]} />
+          ) : (
+            o.scope && <p className="org-scope">{o.scope}</p>
+          )}
 
           {o.generalised ? (
             <>
