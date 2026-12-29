@@ -10,13 +10,12 @@
     135deg,
     color-mix(in srgb, var(--color-primary) 32%, transparent) 0%,
     color-mix(in srgb, var(--color-primary-deep) 32%, transparent) 100%
-  );
-  --nav-blur: var(--glass-blur);
+  ), linear-gradient(rgb(from var(--color-glass-solid) r g b / 0.45) 0 0);
+  --nav-backdrop: blur(var(--glass-blur)) brightness(0.2) saturate(1.2);
   --nav-pill-height: 3.25rem;
   --nav-pill-pad: 0.25rem;
   --nav-item-height: 2.75rem;
-  --nav-ink: rgb(from var(--color-on-ground) r g b / 0.8);
-  --nav-ink-hover: var(--color-on-ground);
+  --nav-ink: var(--color-on-ground);
   --nav-icon-rest: 0.8;
 }
 
@@ -136,7 +135,7 @@
 .sg .seg-opt[aria-pressed="false"] > svg { transition: opacity 280ms var(--ease-out), stroke-width 540ms var(--ease-move); }
 @media (hover: hover) and (pointer: fine) {
   .tabbar-tab:not(.is-current):hover,
-  .seg-opt[aria-pressed="false"]:hover { background-color: rgb(255 255 255 / 0.08); color: var(--nav-ink-hover); }
+  .seg-opt[aria-pressed="false"]:hover { background-color: rgb(255 255 255 / 0.08); }
   .tabbar-tab:not(.is-current):hover svg,
   .sg .seg-opt[aria-pressed="false"]:hover > svg { opacity: 1; }
 }
@@ -150,7 +149,7 @@
 .seg.glass,
 .back-top.glass {
   background: var(--fill-lime-nav);
-  backdrop-filter: blur(var(--nav-blur)) saturate(1.2);
+  backdrop-filter: var(--nav-backdrop);
 }
 @media (max-width: 63.99rem) {
   .glass-phone {
