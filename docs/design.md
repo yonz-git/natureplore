@@ -120,6 +120,11 @@ typography:
     fontSize: 1.125rem
     fontWeight: 300
     lineHeight: 1.15
+  secondary:
+    fontFamily: Cabinet Grotesk
+    fontSize: 1.25rem
+    fontWeight: 300
+    lineHeight: 1.15
   title:
     fontFamily: Cabinet Grotesk
     fontSize: 1.25rem
@@ -168,8 +173,10 @@ rounded:
   button: 1.75rem
   pill: 9999px
 spacing:
+  "1": 0.25rem
   "2": 0.5rem
   "4": 1rem
+  "5": 1.25rem
   "6": 1.5rem
   "10": 2.5rem
   "20": 5rem
