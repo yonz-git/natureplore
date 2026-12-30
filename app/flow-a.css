@@ -173,7 +173,7 @@
 }
 .sg-search.glass {
   background: var(--fill-lime-nav);
-  backdrop-filter: blur(var(--nav-blur)) saturate(1.2);
+  backdrop-filter: var(--nav-backdrop);
 }
 .sug-save.glass::after { content: none; }
 .sug-save.sug-dl {
